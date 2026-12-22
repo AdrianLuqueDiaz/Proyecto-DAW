@@ -2,9 +2,8 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
+import { llamarApi } from '@/services/api'
 import { registrarPartida } from '@/services/statsService';
-
-const API_URL = import.meta.env.VITE_API_BASE_URL
 
 const router = useRouter()
 const auth = useAuthStore()
@@ -30,7 +29,7 @@ const juegoTerminado = computed(() => {
 const finalizarPartidaEnBD = async (cantidadTotal: number) => {
   if (!auth.jugador) return;
   try {
-    const res = await fetch(`${API_URL}/usuarios/${auth.jugador}/bytes?cantidad=${cantidadTotal}`, {
+    const res = await llamarApi(`/usuarios/${auth.jugador}/bytes?cantidad=${cantidadTotal}`, {
       method: 'PUT'
     });
     if (res.ok) {
@@ -62,7 +61,7 @@ const cerrarSesion = () => {
 
 const cargarPreguntas = async () => {
   try {
-    const res = await fetch(`${API_URL}/preguntas`)
+    const res = await llamarApi(`/preguntas`)
     let todasLasPreguntas = await res.json()
     
     bancoDePreguntas.value = todasLasPreguntas.map((p: any) => {
@@ -79,7 +78,7 @@ const cargarPreguntas = async () => {
 
 const cargarCartas = async () => {
   try {
-    const res = await fetch(`${API_URL}/cartas`)
+    const res = await llamarApi(`/cartas`)
     const datos = await res.json()
     cartas.value = datos.map((c: any) => ({ 
       ...c, 

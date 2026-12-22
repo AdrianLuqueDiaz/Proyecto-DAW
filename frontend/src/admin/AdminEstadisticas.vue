@@ -2,9 +2,7 @@
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth' 
-
-const API_URL = import.meta.env.VITE_API_BASE_URL
-
+import { llamarApi } from '@/services/api'
 
 const router = useRouter()
 const auth = useAuthStore()
@@ -22,7 +20,7 @@ const cerrarSesion = () => {
 
 const cargarJuegos = async () => {
   try {
-    const respuesta = await fetch(`${API_URL}/estadisticas`)
+    const respuesta = await llamarApi(`/estadisticas`)
     if (respuesta.ok) {
         listaJuegos.value = await respuesta.json()
     }

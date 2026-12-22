@@ -1,10 +1,8 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { useAuthStore } from '../stores/auth'
+import { llamarApi } from '@/services/api'
 import { useRouter } from 'vue-router'
-
-const API_URL = import.meta.env.VITE_API_BASE_URL
-
 
 const auth = useAuthStore()
 const router = useRouter()
@@ -17,7 +15,7 @@ const cerrarSesion = () => {
 
 const cargarClasificacion = async () => {
   try {
-    const response = await fetch(`${API_URL}/usuarios/clasificacion`)
+    const response = await llamarApi(`/usuarios/clasificacion`)
     if (response.ok) {
       usuarios.value = await response.json()
     }

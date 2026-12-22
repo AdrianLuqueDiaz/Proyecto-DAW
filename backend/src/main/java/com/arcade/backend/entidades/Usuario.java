@@ -8,7 +8,6 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import jakarta.validation.constraints.Email;
 
 @Entity
 @Table(name = "usuarios")
@@ -23,7 +22,6 @@ public class Usuario {
 
     // Solo se recibe (registro); nunca se devuelve en las respuestas de la API
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
-    @Email(message = "El formato del correo no es válido")
     @Column(unique = true, nullable = false)
     private String correo;
 
