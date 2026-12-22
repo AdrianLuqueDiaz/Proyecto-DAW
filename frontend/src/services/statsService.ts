@@ -1,8 +1,8 @@
-const API_URL = import.meta.env.VITE_API_BASE_URL
+import { llamarApi } from './api'
 
 export const registrarPartida = async (nombreJuego: string, puntos: number) => {
     try {
-      await fetch(`${API_URL}/estadisticas/${encodeURIComponent(nombreJuego)}/registrar?bytesCambiados=${puntos}`, {
+      await llamarApi(`/estadisticas/${encodeURIComponent(nombreJuego)}/registrar?bytesCambiados=${puntos}`, {
         method: 'PUT'
       });
     } catch (error) {
