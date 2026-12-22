@@ -2,8 +2,7 @@
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth' 
-
-const API_URL = import.meta.env.VITE_API_BASE_URL
+import { llamarApi } from '@/services/api'
 
 const router = useRouter()
 const auth = useAuthStore()
@@ -26,7 +25,7 @@ const cerrarSesion = () => {
 // Cargar todas las preguntas al entrar en la página
 const cargarCartas = async () => {
   try {
-    const respuesta = await fetch(`${API_URL}/cartas-codejack`)
+    const respuesta = await llamarApi(`/cartas-codejack`)
     if (respuesta.ok) {
       listaCartas.value = await respuesta.json()
     }
@@ -41,7 +40,7 @@ onMounted(() => {
 
 const guardarCarta = async () => {
   try {
-    const respuesta = await fetch(`${API_URL}/cartas-codejack/add`, {
+    const respuesta = await llamarApi(`/cartas-codejack/add`, {
       method: 'POST', 
       headers: {
         'Content-Type': 'application/json'
@@ -78,7 +77,7 @@ const borrarCarta = async (id: number) => {
     return
 
   try {
-    const respuesta = await fetch(`${API_URL}/cartas-codejack/${id}`, {
+    const respuesta = await llamarApi(`/cartas-codejack/${id}`, {
       method: 'DELETE', 
     })
 

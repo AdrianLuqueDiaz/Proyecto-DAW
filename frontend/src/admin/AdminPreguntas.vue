@@ -2,8 +2,7 @@
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth' 
-
-const API_URL = import.meta.env.VITE_API_BASE_URL
+import { llamarApi } from '@/services/api'
 
 const router = useRouter()
 const auth = useAuthStore()
@@ -30,7 +29,7 @@ const cerrarSesion = () => {
 // Cargar todas las preguntas al entrar en la página
 const cargarPreguntas = async () => {
   try {
-    const respuesta = await fetch(`${API_URL}/preguntas`)
+    const respuesta = await llamarApi(`/preguntas`)
     if (respuesta.ok) {
       listaPreguntas.value = await respuesta.json()
     }
@@ -45,7 +44,7 @@ onMounted(() => {
 
 const guardarPregunta = async () => {
   try {
-    const respuesta = await fetch(`${API_URL}/preguntas/add`, {
+    const respuesta = await llamarApi(`/preguntas/add`, {
       method: 'POST', 
       headers: {
         'Content-Type': 'application/json'
@@ -84,7 +83,7 @@ const borrarPregunta = async (id: number) => {
     return
 
   try {
-    const respuesta = await fetch(`${API_URL}/preguntas/${id}`, {
+    const respuesta = await llamarApi(`/preguntas/${id}`, {
       method: 'DELETE', 
     })
 
