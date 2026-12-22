@@ -6,9 +6,10 @@ export const useAuthStore = defineStore('auth', {
     const datosPrevios = memoriaGuardada ? JSON.parse(memoriaGuardada) : null
 
     return {
+      token: datosPrevios?.token || null as string | null,
       jugador: datosPrevios?.jugador || null as string | null,
       bytes: datosPrevios?.bytes || 0,
-      partidasJugadas: datosPrevios?.partidasJugadas || 0, // Aquí creamos la variable
+      partidasJugadas: datosPrevios?.partidasJugadas || 0,
       isAuthenticated: datosPrevios?.isAuthenticated || false,
       rol: datosPrevios?.rol || null as string | null 
     }
@@ -16,9 +17,10 @@ export const useAuthStore = defineStore('auth', {
   
   actions: {
     setUsuarioLogin(usuario: any) {
+      this.token = usuario.token
       this.jugador = usuario.alias
       this.bytes = usuario.saldoBytes || 0 
-      this.partidasJugadas = usuario.partidasJugadas || 0 // La sincronizamos al hacer login
+      this.partidasJugadas = usuario.partidasJugadas || 0
       this.rol = usuario.rol             
       this.isAuthenticated = true
       
@@ -27,6 +29,7 @@ export const useAuthStore = defineStore('auth', {
 
     guardarEnLocal() {
       localStorage.setItem('bithub_auth', JSON.stringify({
+        token: this.token,
         jugador: this.jugador,
         bytes: this.bytes,
         partidasJugadas: this.partidasJugadas,
@@ -36,11 +39,18 @@ export const useAuthStore = defineStore('auth', {
     },
     
     logout() {
-      // si sale el invitado se le devuelve el saldo inicial
-      if (this.jugador === 'invitado') {
-        fetch(`${import.meta.env.VITE_API_BASE_URL}/usuarios/invitado/reiniciar`, { method: 'PUT' })
+      if (this.token) {
+        fetch(`${import.meta.env.VITE_API_BASE_URL}/usuarios/logout`, {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${this.token}` }
+        }).catch(() => {})
       }
 
+      this.limpiarSesion()
+    },
+
+    limpiarSesion() {
+      this.token = null
       this.jugador = null
       this.bytes = 0
       this.partidasJugadas = 0
