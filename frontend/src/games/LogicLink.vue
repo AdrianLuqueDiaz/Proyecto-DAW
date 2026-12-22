@@ -2,12 +2,11 @@
 import { ref, onMounted, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
+import { llamarApi } from '@/services/api'
 import { registrarPartida } from '@/services/statsService'
 
 const router = useRouter()
 const auth = useAuthStore()
-const API_URL = import.meta.env.VITE_API_BASE_URL
-
 const COSTE_JUEGO = 75;
 
 const retos = ref<any[]>([])
@@ -42,7 +41,7 @@ const cerrarSesion = () => {
 
 const cargarRetos = async () => {
   try {
-    const res = await fetch(`${API_URL}/logiclink`)
+    const res = await llamarApi(`/logiclink`)
     if (res.ok) {
       let datos = await res.json()
       retos.value = datos.sort(() => Math.random() - 0.5)
@@ -72,7 +71,7 @@ const prepararReto = () => {
 const actualizarBytes = async (cantidad: number) => {
   if (!auth.jugador) return;
   try {
-    const res = await fetch(`${API_URL}/usuarios/${auth.jugador}/bytes?cantidad=${cantidad}`, {
+    const res = await llamarApi(`/usuarios/${auth.jugador}/bytes?cantidad=${cantidad}`, {
       method: 'PUT'
     });
     if (res.ok) {

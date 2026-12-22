@@ -2,9 +2,8 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
+import { llamarApi } from '@/services/api'
 import { registrarPartida } from '@/services/statsService';
-
-const API_URL = import.meta.env.VITE_API_BASE_URL
 
 const router = useRouter()
 const auth = useAuthStore()
@@ -46,7 +45,7 @@ const cerrarSesion = () => {
 
 const cargarCartas = async () => {
   try {
-    const respuesta = await fetch(`${API_URL}/cartas-codejack`)
+    const respuesta = await llamarApi(`/cartas-codejack`)
     if (respuesta.ok) {
       cartasPosibles.value = await respuesta.json()
     } else {
@@ -61,7 +60,7 @@ const actualizarBytes = async (cantidad: number) => {
   if (!auth.jugador) return;
 
   try {
-    const respuesta = await fetch(`${API_URL}/usuarios/${auth.jugador}/bytes?cantidad=${cantidad}`, {
+    const respuesta = await llamarApi(`/usuarios/${auth.jugador}/bytes?cantidad=${cantidad}`, {
       method: 'PUT'
     });
 

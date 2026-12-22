@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
 import { useAuthStore } from '../stores/auth'
+import { llamarApi } from '@/services/api'
 import { useRouter } from 'vue-router'
 import { registrarPartida } from '@/services/statsService';
-
-const API_URL = import.meta.env.VITE_API_BASE_URL
 
 const auth = useAuthStore()
 const router = useRouter()
@@ -63,8 +62,8 @@ const comprobarRespuesta = async () => {
   juegoTerminado.value = true
 
   try {
-    const url = `${API_URL}/usuarios/${auth.jugador}/bytes?cantidad=${cantidad}`
-    const response = await fetch(url, { method: 'PUT' })
+    const url = `/usuarios/${auth.jugador}/bytes?cantidad=${cantidad}`
+    const response = await llamarApi(url, { method: 'PUT' })
     if (response.ok) {
       const usuario = await response.json()
       auth.bytes = usuario.saldoBytes
